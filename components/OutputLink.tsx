@@ -1,13 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import type { LinkType } from "@/lib/urlBuilder";
+
+const LINK_TYPE_LABELS: Record<LinkType, string> = {
+  captureRequests: "Capture Requests",
+  cProducts: "CProducts",
+  experiences: "Experiences",
+};
 
 interface OutputLinkProps {
   url: string;
   error?: string;
+  linkType: LinkType;
 }
 
-export default function OutputLink({ url, error }: OutputLinkProps) {
+export default function OutputLink({ url, error, linkType }: OutputLinkProps) {
   const [copied, setCopied] = useState(false);
 
   if (error) {
@@ -27,8 +35,13 @@ export default function OutputLink({ url, error }: OutputLinkProps) {
   };
 
   return (
-    <div className="flex items-center gap-3">
-      <button
+    <div className="space-y-3">
+      <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700 flex items-center gap-2">
+        <CheckIcon />
+        {LINK_TYPE_LABELS[linkType]} link generated successfully!
+      </div>
+      <div className="flex items-center gap-3">
+        <button
         type="button"
         onClick={handleCopy}
         className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition"
@@ -53,6 +66,7 @@ export default function OutputLink({ url, error }: OutputLinkProps) {
       >
         Open in Backstage
       </a>
+      </div>
     </div>
   );
 }

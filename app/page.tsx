@@ -48,7 +48,7 @@ export default function Home() {
           <InputBox value={rawInput} onChange={setRawInput} />
           <TypeSelector value={linkType} onChange={setLinkType} />
           <GenerateButton onClick={handleGenerate} />
-          <OutputLink url={generatedUrl} error={error} />
+          <OutputLink url={generatedUrl} error={error} linkType={linkType} />
         </div>
 
       </div>
